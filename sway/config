@@ -64,8 +64,6 @@ bindsym $mod+Shift+Return exec "alacritty --class floating"
 bindsym $mod+q kill
 
 # start dmenu (a program launcher)
-# Workaround until the X210Ai properly supports ISO keyboards. o.O
-bindsym Control_R exec fuzzel
 bindsym $mod+less exec fuzzel
 
 # change focus
@@ -265,3 +263,6 @@ for_window [class="^Xmag$"] floating enable
 for_window [class="^Wpa_gui$"] floating enable
 for_window [class="^Wine$"] floating enable
 for_window [class="^Dia$" window_role="^toolbox_window$"] floating enable
+
+# Per-machine additions (symlinked by setup-machine.sh)
+include ~/.config/sway/config.d/*

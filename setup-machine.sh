@@ -101,6 +101,11 @@ if ! [ -e .config/sway ]; then
   # for brightnessctl:
   sudo usermod -aG video $USER
 fi
+SWAY_HOST_CFG=$V1ENV-private/sway/$(hostname)
+if [ -e $SWAY_HOST_CFG ] && ! [ -e .config/sway/config.d/$(hostname) ]; then
+  mkdir -p .config/sway/config.d
+  ln -s $SWAY_HOST_CFG .config/sway/config.d/
+fi
 
 # udev
 if [ -e /etc/udev/rules.d ]; then
