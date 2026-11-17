@@ -1,0 +1,6 @@
+// Keep the system rules and add the options from ../symbols (libxkbcommon >= 1.0 reads
+// $XDG_CONFIG_HOME/xkb before the system data).
+! include %S/evdev
+
+! option                 = symbols
+  navkeys:browser_paging = +navkeys(browser_paging)

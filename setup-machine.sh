@@ -137,6 +137,11 @@ if ! [ -e .config/waybar ]; then
   ln -s $V1ENV/sway/waybar .config/waybar
 fi
 
+# xkb
+if ! [ -e .config/xkb ]; then
+  ln -s $V1ENV/xkb .config/xkb
+fi
+
 # zsh
 if ! [ -e .zshrc ]; then
 	echo "export V1ENV=~/src/v1ne/v1env" >> .zshrc

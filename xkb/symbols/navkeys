@@ -1,0 +1,6 @@
+// Older ThinkPad keyboards (R51, X200, X201, X210, ...) have Browser Back/Forward keys above the
+// arrow keys; use them as PgUp/Down instead.
+partial xkb_symbols "browser_paging" {
+    key <I166> { type = "ONE_LEVEL", [ Prior ] };   // KEY_BACK (left)     -> Page Up
+    key <I167> { type = "ONE_LEVEL", [ Next  ] };   // KEY_FORWARD (right) -> Page Down
+};
