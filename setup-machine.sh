@@ -107,6 +107,12 @@ if [ -e $SWAY_HOST_CFG ] && ! [ -e .config/sway/config.d/$(hostname) ]; then
   ln -s $SWAY_HOST_CFG .config/sway/config.d/
 fi
 
+# swaylock
+if ! [ -e .config/swaylock ]; then
+  ln -s $V1ENV/sway/swaylock .config/swaylock
+  $V1ENV/darkman/scripts/swaylock.sh
+fi
+
 # udev
 if [ -e /etc/udev/rules.d ]; then
   if ! [ -e /etc/udev/rules.d/99-tpkbd-enable-fnlock.rules ]; then
