@@ -46,6 +46,11 @@ GOPATH="\${HOME}/.go"
 EOF
 export GOPATH="${HOME}/.go"
 fi
+if ! [ -e .config/environment.d/53-qt.conf ]; then
+  cat > .config/environment.d/53-qt.conf << EOF
+QT_QPA_PLATFORMTHEME=gtk3
+EOF
+fi
 # The user manager outlives a logout, so it would keep serving a stale PATH.
 systemctl --user daemon-reload
 
