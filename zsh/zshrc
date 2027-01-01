@@ -344,13 +344,19 @@ unset DE EN
 
 # colorful ls:
 if [[ $V1OS == Linux || $V1OS == MSYS2 ]]; then
-  alias ls='LC_COLLATE=C.UTF-8 /bin/ls --color=auto'
-  alias lsx='LC_COLLATE=C.UTF-8 /bin/ls -X --color=auto'
-  alias lsl='LC_COLLATE=C.UTF-8 /bin/ls -l --color=auto'
-  # That would be nice, but it also groups directories first with -t, which is silly:
-  #alias ls='LC_COLLATE=C.UTF-8 /bin/ls --color=auto --group-directories-first'
-  #alias lsx='LC_COLLATE=C.UTF-8 /bin/ls -X --color=auto --group-directories-first'
-  #alias lsl='LC_COLLATE=C.UTF-8 /bin/ls -l --color=auto --group-directories-first'
+  function ls {
+    local arg group=--group-directories-first
+    for arg; do
+      case $arg in
+        --) break ;;
+        # avoid disjoint time/size-sorted regions by turning off the grouping there
+        -[tS]*|-[^-]*[tS]*|--sort=(time|size)) group= ;;
+      esac
+    done
+    LC_COLLATE=C.UTF-8 /bin/ls --color=auto $group "$@"
+  }
+  alias lsx='ls -X'
+  alias lsl='ls -l'
 elif [[ $V1OS == FreeBSD ]]; then
   alias ls='/bin/ls -G '
 fi
